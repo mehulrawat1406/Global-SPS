@@ -1,0 +1,18 @@
+# Local SDK and package caches
+.dotnet-cli/
+
+# Frontend dependencies and generated assets
+frontend/node_modules/
+frontend/dist/
+
+# .NET build output
+backend/**/bin/
+backend/**/obj/
+
+# Local IDE files
+.vs/
+
+# Local secrets and development settings
+**/appsettings.Development.json
+*.user
+*.suo

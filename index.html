@@ -1,0 +1,57 @@
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Global SPS | Machine Intelligence</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="#dashboard"><span class="brand-mark">G</span><span>Global SPS</span></a>
+        <div class="tenant-switcher"><span class="tenant-dot"></span><div><small>WORKSPACE</small><strong>Northstar Plastics</strong></div><span class="chevron">⌄</span></div>
+        <nav aria-label="Primary navigation">
+          <a class="nav-item active" href="#dashboard" data-page="dashboard"><span>▦</span> Overview</a>
+          <a class="nav-item" href="#machines" data-page="machines"><span>◈</span> Machines <b>8</b></a>
+          <a class="nav-item" href="#tags" data-page="tags"><span>⌁</span> Tag explorer</a>
+          <a class="nav-item" href="#commands" data-page="commands"><span>↗</span> Commands</a>
+          <a class="nav-item" href="#alerts" data-page="alerts"><span>△</span> Alerts <b class="warning">3</b></a>
+          <p class="nav-label">MANAGEMENT</p>
+          <a class="nav-item" href="#clients" data-page="clients"><span>♙</span> Clients</a>
+          <a class="nav-item" href="#users" data-page="users"><span>♧</span> Users & access</a>
+          <a class="nav-item" href="#settings" data-page="settings"><span>⚙</span> Settings</a>
+        </nav>
+        <div class="sidebar-footer"><div class="user-avatar">MR</div><div><strong>Mehul Rawat</strong><small>Super Admin</small></div><button aria-label="Sign out">↪</button></div>
+      </aside>
+      <main>
+        <header><button class="menu-button" aria-label="Menu">☰</button><div class="crumb"><span id="eyebrow">OVERVIEW</span><h1 id="page-title">Good morning, Mehul.</h1></div><div class="header-actions"><button class="icon-button" aria-label="Notifications">♢<i></i></button><button class="help">?</button></div></header>
+        <section id="dashboard" class="page active-page">
+          <div class="page-intro"><div><p>FRIDAY, 21 AUGUST 2026</p><h2>Operations at a glance</h2><span>Everything is calm. Here’s what needs your attention.</span></div><button class="primary" data-open-command>+ New command</button></div>
+          <div class="stat-grid">
+            <article class="stat-card"><div class="stat-icon blue">◈</div><div><span>CONNECTED MACHINES</span><strong>7 <em>/ 8</em></strong><small class="up">↑ 12.5% from yesterday</small></div></article>
+            <article class="stat-card"><div class="stat-icon green">◉</div><div><span>LIVE TAGS</span><strong>246</strong><small>Across 7 active machines</small></div></article>
+            <article class="stat-card"><div class="stat-icon amber">△</div><div><span>ACTIVE ALERTS</span><strong>3</strong><small class="down">2 need acknowledgement</small></div></article>
+            <article class="stat-card"><div class="stat-icon purple">↗</div><div><span>COMMANDS TODAY</span><strong>18</strong><small class="up">All completed successfully</small></div></article>
+          </div>
+          <div class="content-grid">
+            <section class="panel machine-panel"><div class="panel-heading"><div><h3>Machine fleet</h3><p>Live connection status</p></div><a href="#machines" data-page-link="machines">View all <span>→</span></a></div><div class="machine-list" id="fleet-list"></div></section>
+            <section class="panel chart-panel"><div class="panel-heading"><div><h3>Production temperature</h3><p>Extruder Line 01 · Last 8 hours</p></div><button class="period">8 hours⌄</button></div><div class="chart"><div class="y-labels"><span>220°</span><span>180°</span><span>140°</span><span>100°</span></div><svg viewBox="0 0 560 218" preserveAspectRatio="none" aria-label="Temperature chart"><path class="area" d="M0 168 C35 155 40 144 70 150 S110 133 140 139 S185 103 210 118 S252 100 280 104 S320 72 350 86 S395 76 420 89 S460 55 490 67 S530 71 560 42 L560 218 L0 218Z"/><path class="line" d="M0 168 C35 155 40 144 70 150 S110 133 140 139 S185 103 210 118 S252 100 280 104 S320 72 350 86 S395 76 420 89 S460 55 490 67 S530 71 560 42"/></svg><div class="x-labels"><span>08:00</span><span>10:00</span><span>12:00</span><span>14:00</span><span>16:00</span></div></div></section>
+          </div>
+          <div class="content-grid bottom-grid"><section class="panel"><div class="panel-heading"><div><h3>Recent commands</h3><p>All activity is recorded for audit</p></div><a href="#commands" data-page-link="commands">View log →</a></div><div id="recent-commands"></div></section><section class="panel"><div class="panel-heading"><div><h3>Attention needed</h3><p>Open alerts across your fleet</p></div><a href="#alerts" data-page-link="alerts">View all →</a></div><div class="alert-row"><span class="severity high"></span><div><strong>Hydraulic pressure below threshold</strong><small>Press Molding 03 · 4 minutes ago</small></div><button>Acknowledge</button></div><div class="alert-row"><span class="severity medium"></span><div><strong>Machine connection unstable</strong><small>CNC Router 02 · 12 minutes ago</small></div><button>Acknowledge</button></div></section></div>
+        </section>
+        <section id="machines" class="page"><div class="page-intro"><div><p>ASSET MANAGEMENT</p><h2>Machines</h2><span>8 machines across 3 client locations.</span></div><button class="primary">+ Add machine</button></div><section class="panel table-panel"><div class="filter-bar"><input placeholder="Search machines..." /><button class="filter">All statuses⌄</button></div><table><thead><tr><th>MACHINE</th><th>CLIENT / LOCATION</th><th>V-BOX</th><th>STATUS</th><th>LAST SEEN</th><th></th></tr></thead><tbody id="machines-table"></tbody></table></section></section>
+        <section id="tags" class="page"><div class="page-intro"><div><p>LIVE DATA</p><h2>Tag explorer</h2><span>Browse, monitor and safely control permitted machine tags.</span></div></div><section class="panel table-panel"><div class="filter-bar"><input placeholder="Search tags or address..." /><button class="filter">Extruder Line 01⌄</button></div><table><thead><tr><th>TAG</th><th>ADDRESS</th><th>CURRENT VALUE</th><th>TYPE</th><th>ACCESS</th><th></th></tr></thead><tbody id="tags-table"></tbody></table></section></section>
+        <section id="commands" class="page"><div class="page-intro"><div><p>CONTROL CENTRE</p><h2>Command history</h2><span>Every remote write is verified and retained for audit.</span></div><button class="primary" data-open-command>+ New command</button></div><section class="panel table-panel"><table><thead><tr><th>TIME</th><th>MACHINE</th><th>TAG</th><th>VALUE</th><th>REQUESTED BY</th><th>STATUS</th></tr></thead><tbody id="commands-table"></tbody></table></section></section>
+        <section id="alerts" class="page"><div class="page-intro"><div><p>ALERT CENTRE</p><h2>Alerts</h2><span>Monitor alarm conditions and connection health.</span></div></div><section class="panel empty"><span>△</span><h3>Alert management is ready</h3><p>Connect your V-BOX alarm tags to begin receiving alerts.</p></section></section>
+        <section id="clients" class="page"><div class="page-intro"><div><p>SUPER ADMIN</p><h2>Client organizations</h2><span>Assign machines and manage client access.</span></div><button class="primary">+ Add client</button></div><section class="panel empty"><span>♙</span><h3>Northstar Plastics</h3><p>8 machines · 14 users · Enterprise plan</p></section></section>
+        <section id="users" class="page"><div class="page-intro"><div><p>ACCESS CONTROL</p><h2>Users & access</h2><span>Role-based permissions keep control where it belongs.</span></div><button class="primary">+ Invite user</button></div><section class="panel empty"><span>♧</span><h3>Invite your first operator</h3><p>Users only see machines and tags they have been assigned.</p></section></section>
+        <section id="settings" class="page"><div class="page-intro"><div><p>CONFIGURATION</p><h2>Settings</h2><span>V-Net credentials and platform preferences.</span></div></div><section class="panel empty"><span>⚙</span><h3>Integration settings</h3><p>Store V-Net API credentials on the server—never in the browser.</p></section></section>
+      </main>
+    </div>
+    <dialog id="command-dialog"><form method="dialog"><button class="close" value="cancel">×</button><p>REMOTE CONTROL</p><h2>Send a command</h2><span class="dialog-copy">This change will be sent to the V-BOX and permanently recorded in the audit log.</span><label>Machine<select id="command-machine"><option>Extruder Line 01</option><option>Press Molding 03</option></select></label><label>Writable tag<select id="command-tag"><option value="Setpoint temperature">Setpoint temperature · D120</option><option value="Line start">Line start · M10</option></select></label><label>New value<input id="command-value" type="number" value="185" min="0" max="250" /></label><label>Reason <input id="command-reason" type="text" placeholder="e.g. Production changeover" required /></label><button id="send-command" class="primary" value="default">Confirm & send command</button></form></dialog>
+    <div id="toast" role="status"></div><script src="app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,6 @@
+@Vnet.Api_HostAddress = http://localhost:5098
+
+GET {{Vnet.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
